@@ -55,7 +55,10 @@
     />
 
     <!-- Flagpole with the American flag -->
-    <g class="flagpole">
+    <g
+      v-if="showSchool"
+      class="flagpole"
+    >
       <rect
         x="982"
         y="330"
@@ -100,7 +103,10 @@
     </g>
 
     <!-- Red schoolhouse -->
-    <g class="school">
+    <g
+      v-if="showSchool"
+      class="school"
+    >
       <!-- Bell tower -->
       <rect
         x="730"
@@ -251,6 +257,7 @@
       fill="#6cc24a"
     />
     <polygon
+      v-if="showSchool"
       points="725,695 795,695 880,900 640,900"
       fill="#e9dcb8"
     />
@@ -292,6 +299,14 @@
 </template>
 
 <script setup>
+defineProps({
+  // Set to false on inner pages to show only the sky, clouds, hills and flowers
+  showSchool: {
+    type: Boolean,
+    default: true
+  }
+})
+
 // One flag stripe is 1/13 of the flag's height
 const stripe = 65 / 13
 

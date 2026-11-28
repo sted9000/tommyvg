@@ -1,6 +1,8 @@
 <template>
-  <div class="page">
-    <h1>Who is logging in?</h1>
+  <PageLayout>
+    <h1 class="heading">
+      Who is logging in?
+    </h1>
     <div class="choices">
       <RouterLink
         to="/students"
@@ -21,34 +23,22 @@
         Parent
       </RouterLink>
     </div>
-    <RouterLink
-      to="/"
-      class="back-link"
-    >
-      Back to home
-    </RouterLink>
-  </div>
+  </PageLayout>
 </template>
 
-<style scoped>
-.page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  padding: 2rem;
-  box-sizing: border-box;
-  background: linear-gradient(#3a9ff0, #bfe6ff);
-}
+<script setup>
+import PageLayout from '@/components/PageLayout.vue'
+</script>
 
-h1 {
+<style scoped>
+.heading {
   margin: 0;
-  color: #ffffff;
-  font-size: clamp(2rem, 5vw, 3rem);
-  text-shadow: 0 3px 0 #1f5fa8;
   text-align: center;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 0 4px 0 #1f5fa8, 0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
 .choices {
@@ -61,11 +51,11 @@ h1 {
 .choice {
   min-width: 9rem;
   padding: 1.25rem 2rem;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #ffffff;
   color: #c0392b;
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: 800;
   text-align: center;
   text-decoration: none;
   box-shadow: 0 6px 0 #1f5fa8;
@@ -76,7 +66,8 @@ h1 {
   transform: translateY(-3px);
 }
 
-.back-link {
-  color: #ffffff;
+.choice:focus-visible {
+  outline: 3px solid #1d3b8f;
+  outline-offset: 3px;
 }
 </style>

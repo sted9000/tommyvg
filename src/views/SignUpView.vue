@@ -1,44 +1,52 @@
 <template>
-  <div class="page">
-    <h1>Sign Up</h1>
-    <p>Signing up is coming soon!</p>
-    <RouterLink
-      to="/"
-      class="back-link"
-    >
-      Back to home
-    </RouterLink>
-  </div>
+  <PageLayout>
+    <div class="card">
+      <h1 class="card-title">
+        Sign Up
+      </h1>
+      <p>Signing up is coming soon!</p>
+      <RouterLink
+        to="/login"
+        class="link"
+      >
+        Already have an account? Login
+      </RouterLink>
+    </div>
+  </PageLayout>
 </template>
 
+<script setup>
+import PageLayout from '@/components/PageLayout.vue'
+</script>
+
 <style scoped>
-.page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  padding: 2rem;
+.card {
+  width: 100%;
+  max-width: 380px;
   box-sizing: border-box;
-  background: linear-gradient(#3a9ff0, #bfe6ff);
-  color: #ffffff;
+  padding: 2rem 1.75rem;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 8px 0 #1f5fa8, 0 18px 40px rgba(0, 0, 0, 0.2);
   text-align: center;
 }
 
-h1 {
-  margin: 0;
-  font-size: clamp(2rem, 5vw, 3rem);
-  text-shadow: 0 3px 0 #1f5fa8;
+.card-title {
+  margin: 0 0 1rem;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #c0392b;
 }
 
 p {
-  margin: 0;
-  font-size: 1.3rem;
+  margin: 0 0 1.25rem;
+  font-size: 1.2rem;
   color: #1d3b8f;
 }
 
-.back-link {
-  color: #1d3b8f;
+.link {
+  color: #c0392b;
+  font-weight: 700;
 }
 </style>
