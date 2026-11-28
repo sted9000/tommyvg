@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { auth, initAuth } from '../lib/auth'
 
 // Import your components
 import HomeView from '../views/HomeView.vue'
@@ -8,6 +9,7 @@ import TeachersView from '../views/TeachersView.vue'
 import LoginView from '../views/LoginView.vue'
 import SignUpView from '../views/SignUpView.vue'
 import StudentSignUpView from '../views/StudentSignUpView.vue'
+import DashboardView from '../views/DashboardView.vue'
 // Define your routes
 const routes = [
   {
@@ -29,6 +31,13 @@ const routes = [
     path: '/signup/student',
     name: 'StudentSignUpView',
     component: StudentSignUpView
+  },
+  {
+    // The page you see after logging in. Only for logged-in users.
+    path: '/dashboard',
+    name: 'DashboardView',
+    component: DashboardView,
+    meta: { requiresAuth: true }
   },
   {
     path: '/students',
@@ -60,14 +69,11 @@ const router = createRouter({
   routes
 })
 
-// Optional: Add navigation guards
-// router.beforeEach((to, from, next) => {
-//   // Example: Check if route requires authentication
-//   if (to.meta.requiresAuth && !isAuthenticated()) {
-//     next('/login')
-//   } else {
-//     next()
-//   }
-// })
+// Pages marked requiresAuth send logged-out visitors to the Login page
+router.beforeEach(async (to) => {
+  if (!to.meta.requiresAuth) return true
+  await initAuth()
+  return auth.session ? true : '/login'
+})
 
 export default router

@@ -101,3 +101,9 @@
   color: #c0392b;
   font-weight: 800;
 }
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}

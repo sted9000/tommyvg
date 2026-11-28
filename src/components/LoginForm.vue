@@ -38,7 +38,7 @@
       >
 
       <label class="remember">
-        <!-- Not saved anywhere yet: there are no real accounts -->
+        <!-- Checked: stay logged in after closing the browser -->
         <input
           v-model="rememberMe"
           type="checkbox"
@@ -49,8 +49,9 @@
       <button
         class="btn-primary"
         type="submit"
+        :disabled="busy"
       >
-        Let Me In
+        {{ busy ? 'Checking...' : 'Let Me In' }}
       </button>
 
       <p
@@ -112,7 +113,11 @@
 
 <script setup>
 import { computed, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PageLayout from '@/components/PageLayout.vue'
+import { logIn } from '@/lib/auth'
+
+const router = useRouter()
 
 const props = defineProps({
   role: {
@@ -137,10 +142,24 @@ const rememberMe = ref(false)
 const message = ref('')
 const showHelp = ref(false)
 
-// Placeholder: there is no real login yet. Nothing is sent anywhere.
-const handleSubmit = () => {
-  message.value = 'Logins are coming soon!'
+const busy = ref(false)
+
+const handleSubmit = async () => {
+  message.value = ''
+  busy.value = true
+  const error = await logIn({
+    username: username.value,
+    password: password.value,
+    remember: rememberMe.value,
+    role: props.role.toLowerCase()
+  })
+  busy.value = false
   password.value = ''
+  if (error) {
+    message.value = error
+    return
+  }
+  router.push('/dashboard')
 }
 </script>
 

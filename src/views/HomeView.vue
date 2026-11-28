@@ -3,18 +3,28 @@
     <SchoolScene class="background" />
 
     <header class="top-bar">
+      <!-- Logged in: go to your page. Logged out: Login and Sign Up. -->
       <RouterLink
-        to="/login"
-        class="btn btn-login"
-      >
-        Login
-      </RouterLink>
-      <RouterLink
-        to="/signup"
+        v-if="auth.session"
+        to="/dashboard"
         class="btn btn-signup"
       >
-        Sign Up
+        My Page
       </RouterLink>
+      <template v-else>
+        <RouterLink
+          to="/login"
+          class="btn btn-login"
+        >
+          Login
+        </RouterLink>
+        <RouterLink
+          to="/signup"
+          class="btn btn-signup"
+        >
+          Sign Up
+        </RouterLink>
+      </template>
     </header>
 
     <h1 class="title">
@@ -25,6 +35,7 @@
 
 <script setup>
 import SchoolScene from '@/components/SchoolScene.vue'
+import { auth } from '@/lib/auth'
 </script>
 
 <style scoped>

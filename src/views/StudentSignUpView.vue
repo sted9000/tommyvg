@@ -185,8 +185,9 @@
       <button
         class="btn-primary"
         type="submit"
+        :disabled="busy"
       >
-        Sign Up
+        {{ busy ? 'Signing up...' : 'Sign Up' }}
       </button>
 
       <p
@@ -211,7 +212,11 @@
 
 <script setup>
 import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import PageLayout from '@/components/PageLayout.vue'
+import { signUpStudent, USERNAME_RULE, MIN_PASSWORD_LENGTH } from '@/lib/auth'
+
+const router = useRouter()
 
 const grades = [
   'Kindergarten',
@@ -251,24 +256,34 @@ const validate = () => {
   if (!form.lastName) errors.lastName = 'Please type your last name.'
   if (!form.grade) errors.grade = 'Please pick your grade.'
   if (!form.username) errors.username = 'Please make a username.'
+  else if (!USERNAME_RULE.test(form.username.toLowerCase())) {
+    errors.username = 'Use 3 to 20 letters, numbers or _ (no spaces).'
+  }
   if (!form.usernameAgain) errors.usernameAgain = 'Please type your username again.'
   else if (form.usernameAgain !== form.username) errors.usernameAgain = 'The usernames do not match.'
   if (!form.password) errors.password = 'Please make a password.'
+  else if (form.password.length < MIN_PASSWORD_LENGTH) {
+    errors.password = `Use at least ${MIN_PASSWORD_LENGTH} characters.`
+  }
   if (!form.passwordAgain) errors.passwordAgain = 'Please type your password again.'
   else if (form.passwordAgain !== form.password) errors.passwordAgain = 'The passwords do not match.'
 
   return Object.keys(errors).length === 0
 }
 
-// Placeholder: there are no real accounts yet. Nothing is saved or sent anywhere.
-const handleSubmit = () => {
-  if (!validate()) {
-    message.value = ''
+const busy = ref(false)
+
+const handleSubmit = async () => {
+  message.value = ''
+  if (!validate()) return
+  busy.value = true
+  const error = await signUpStudent(form)
+  busy.value = false
+  if (error) {
+    message.value = error
     return
   }
-  message.value = `Thanks, ${form.firstName}! Signing up is coming soon.`
-  form.password = ''
-  form.passwordAgain = ''
+  router.push('/dashboard')
 }
 </script>
 
