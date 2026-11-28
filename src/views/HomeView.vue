@@ -1,123 +1,113 @@
 <template>
-  <div class="landing-container">
-    <h1 class="title">Thomas Van Gorder The Great App!</h1>
-    <div class="login-buttons">
-    <button class="google-login-button" @click="handleClick('/')">
-      <img class="google-icon" src="../assets/google-logo.png" alt="Google logo" style="width: 16px; height: 16px;">
-      <div class="google-login-text">Login with Google</div>
-    </button>
-    <button class="enter-button" @click="handleClick('/')">Let me in!</button>
-    </div>
-    <div class="user-type-buttons">
-      <button class="user-button parent-button" @click="handleClick('/parents')" style="padding: 1.5rem 3rem; font-size: 1.2rem;">
-        👨‍👩‍👧‍👦 Parent
-      </button>
-      <button class="user-button teacher-button" @click="handleClick('/teachers')" style="padding: 1.5rem 3rem; font-size: 1.2rem;">
-        👩‍🏫 Teacher
-      </button>
-      <button class="user-button student-button" @click="handleClick('/students')" style="padding: 1.5rem 3rem; font-size: 1.2rem;">
-        👨‍🎓 Student
-      </button>
-    </div>
-    <footer class="footer">
-      Made with <span class="heart">❤️</span> by Tommy VG and Friends
-    </footer>
+  <div class="home">
+    <SchoolScene class="background" />
+
+    <header class="top-bar">
+      <RouterLink
+        to="/login"
+        class="btn btn-login"
+      >
+        Login
+      </RouterLink>
+      <RouterLink
+        to="/signup"
+        class="btn btn-signup"
+      >
+        Sign Up
+      </RouterLink>
+    </header>
+
+    <h1 class="title">
+      Welcome to School Time
+    </h1>
   </div>
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router'
-
-const router = useRouter()
-
-const handleClick = (route) => {
-  router.push(route)
-}
+import SchoolScene from '@/components/SchoolScene.vue'
 </script>
 
 <style scoped>
-.landing-container {
-  height: 100vh; /* Changed from min-height to fixed height */
+.home {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  /* Blue sky */
+  background: linear-gradient(#3a9ff0, #bfe6ff 75%);
+}
+
+.background {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.top-bar {
+  position: relative;
+  z-index: 1;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 2rem; /* Removed top/bottom padding */
-  background-color: #f0f7ff;
-  box-sizing: border-box; /* Ensure padding is included in height calculation */
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.btn {
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.btn:hover {
+  transform: scale(1.06);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #1d3b8f;
+  outline-offset: 3px;
+}
+
+.btn-login {
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-signup {
+  color: #1d3b8f;
+  border: 2px solid #ffd23f;
+  background: #ffd23f;
 }
 
 .title {
-  font-size: 4rem;
-  color: #4a90e2;
-  padding-top: 2rem; /* Changed from margin to padding */
-  text-shadow: 2px 2px #ddd;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 2vh 1.5rem 0;
+  text-align: center;
+  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
+  font-size: clamp(2.4rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  text-shadow:
+    0 4px 0 #1f5fa8,
+    0 10px 20px rgba(0, 0, 0, 0.2);
 }
 
-.enter-button {
-  background-color: #ff6b6b;
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
-  font-size: 1.5rem;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: transform 0.2s;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
+/* Tall phone screens: keep the picture in the bottom part so the school and flag fit */
+@media (max-aspect-ratio: 3/4) {
+  .background {
+    height: 72%;
+  }
 
-.enter-button:hover {
-  transform: scale(1.05);
-  background-color: #ff5252;
-}
-
-.footer {
-  padding-bottom: 1rem; /* Changed from margin to padding */
-  font-size: 1.2rem;
-  color: #666;
-}
-
-.heart {
-  color: #ff6b6b;
-  display: inline-block;
-  animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-  0% { transform: scale(1); }
-  50% { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
-
-@media (max-width: 768px) {
   .title {
-    font-size: 3rem;
+    padding-top: 4vh;
   }
-  
-  .enter-button {
-    font-size: 1.2rem;
-    padding: 0.8rem 1.6rem;
-  }
-  
-  .footer {
-    font-size: 1rem;
-  }
-
-}
-.login-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center;
-
-  }
-.google-login-button {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-
-}
-.google-login-text {
-  margin-left: 1rem;
 }
 </style>
