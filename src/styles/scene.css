@@ -1,0 +1,29 @@
+/* Buttons that are part of a drawing (student home page, playground) */
+
+.hotspot {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.15s, filter 0.15s;
+  outline: none;
+}
+
+/* Glow when pointed at with a mouse, or reached with the keyboard.
+   (Phones skip the mouse glow, because it would stick after a tap.) */
+.hotspot:focus-visible {
+  transform: scale(1.04);
+  filter: drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 4px #ffd23f);
+}
+
+@media (hover: hover) {
+  .hotspot:hover {
+    transform: scale(1.04);
+    filter: drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 4px #ffd23f);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot {
+    transition: none;
+  }
+}

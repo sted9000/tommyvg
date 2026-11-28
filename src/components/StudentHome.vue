@@ -435,6 +435,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import SchoolScene from '@/components/SchoolScene.vue'
 import { auth, logOut } from '@/lib/auth'
+import { hotspot } from '@/lib/hotspot'
 
 const router = useRouter()
 
@@ -471,21 +472,6 @@ const TALL = {
     { x: 865, y: 845, size: 0.35 }
   ]
 }
-
-// Makes a part of the drawing work like a button (mouse, touch and keyboard)
-const hotspot = (label, action) => ({
-  class: 'hotspot',
-  role: 'button',
-  tabindex: 0,
-  'aria-label': label,
-  onClick: action,
-  onKeydown: (event) => {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault()
-      action()
-    }
-  }
-})
 
 const isTall = ref(false)
 let tallQuery = null
@@ -565,28 +551,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-/* Buttons inside the drawing */
-.hotspot {
-  cursor: pointer;
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.15s, filter 0.15s;
-  outline: none;
-}
-
-/* Glow when pointed at with a mouse, or reached with the keyboard.
-   (Phones skip the mouse glow, because it would stick after a tap.) */
-.hotspot:focus-visible {
-  transform: scale(1.04);
-  filter: drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 4px #ffd23f);
-}
-
-@media (hover: hover) {
-  .hotspot:hover {
-    transform: scale(1.04);
-    filter: drop-shadow(0 0 10px #ffd23f) drop-shadow(0 0 4px #ffd23f);
-  }
-}
+/* The glow on the picture buttons comes from src/styles/scene.css */
 
 .chalk {
   font: 700 30px ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
@@ -658,11 +623,5 @@ onBeforeUnmount(() => {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   color: #c0392b;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hotspot {
-    transition: none;
-  }
 }
 </style>

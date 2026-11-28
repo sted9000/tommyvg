@@ -13,6 +13,7 @@ import TeacherSignUpView from '../views/TeacherSignUpView.vue'
 import DashboardView from '../views/DashboardView.vue'
 import ProfileView from '../views/ProfileView.vue'
 import StudentPlaceholderView from '../views/StudentPlaceholderView.vue'
+import { GAMES } from '../games'
 // Define your routes
 const routes = [
   {
@@ -61,10 +62,18 @@ const routes = [
     meta: { requiresAuth: true, title: 'Lessons', text: 'Your lessons will be here soon!' }
   },
   {
+    // Free time: the playground from Tommy's drawing, and its games
     path: '/play',
     name: 'PlayView',
-    component: StudentPlaceholderView,
-    meta: { requiresAuth: true, title: 'Free Time', text: 'Games and free time are coming soon!' }
+    component: () => import('../views/PlayView.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/play/:game',
+    name: 'GameView',
+    component: () => import('../views/GameView.vue'),
+    meta: { requiresAuth: true },
+    beforeEnter: (to) => (Object.hasOwn(GAMES, to.params.game) ? true : '/play')
   },
   {
     path: '/gradebook',
