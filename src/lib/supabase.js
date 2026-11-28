@@ -38,3 +38,19 @@ export const supabase = isConfigured
     }
   })
   : null
+
+// A separate connection used when a teacher creates a student's account.
+// It keeps nothing saved, so the teacher stays logged in as themselves.
+// Made once and reused, so Supabase does not warn about duplicate connections.
+let addStudentClient = null
+export function getAddStudentClient() {
+  addStudentClient ??= createClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+      storageKey: 'schooltime-add-student'
+    }
+  })
+  return addStudentClient
+}

@@ -1,6 +1,7 @@
 <template>
-  <!-- Students get Tommy's picture page. Teachers and parents get a simple welcome box for now. -->
+  <!-- Students and teachers get Tommy's picture pages. Parents get a simple welcome box for now. -->
   <StudentHome v-if="auth.profile?.role === 'student'" />
+  <TeacherHome v-else-if="auth.profile?.role === 'teacher'" />
 
   <PageLayout v-else>
     <div class="card">
@@ -34,6 +35,7 @@ import { useRouter } from 'vue-router'
 import PageLayout from '@/components/PageLayout.vue'
 import ProfileDetails from '@/components/ProfileDetails.vue'
 import StudentHome from '@/components/StudentHome.vue'
+import TeacherHome from '@/components/TeacherHome.vue'
 import { auth, logOut } from '@/lib/auth'
 
 const router = useRouter()

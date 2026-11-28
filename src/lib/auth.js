@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { supabase, isConfigured, setRememberMe } from './supabase'
+import { supabase, isConfigured, setRememberMe, getAddStudentClient } from './supabase'
 
 // Supabase logins need an email address, but kids sign up with a username.
 // So each username is turned into a made-up email address that only this app uses.
@@ -80,14 +80,54 @@ export async function signUp({ role, firstName, lastName, grade, username, passw
       }
     }
   })
-  if (error) {
-    if (error.code === 'user_already_exists') return 'That username is already taken. Try another one.'
-    if (error.code === 'weak_password') return `Your password needs at least ${MIN_PASSWORD_LENGTH} characters.`
-    return 'Something went wrong. Please try again.'
-  }
+  if (error) return signUpErrorMessage(error)
   auth.session = data.session
   await loadProfile()
   return null
+}
+
+function signUpErrorMessage(error) {
+  if (error.code === 'user_already_exists') return 'That username is already taken. Try another one.'
+  if (error.code === 'weak_password') return `The password needs at least ${MIN_PASSWORD_LENGTH} characters.`
+  return 'Something went wrong. Please try again.'
+}
+
+// For teachers: create a student account that belongs to this teacher.
+// The student gets the teacher's grade. Returns an error message, or null when it worked.
+export async function addStudent({ firstName, lastName, username, password }) {
+  if (!isConfigured) return NOT_SET_UP
+  if (auth.profile?.role !== 'teacher') return 'Only teachers can add students.'
+  const helper = getAddStudentClient()
+  const { error } = await helper.auth.signUp({
+    email: usernameToEmail(username),
+    password,
+    options: {
+      data: {
+        role: 'student',
+        username: username.toLowerCase(),
+        first_name: firstName,
+        last_name: lastName,
+        grade: auth.profile.grade,
+        teacher_id: auth.session.user.id
+      }
+    }
+  })
+  if (error) return signUpErrorMessage(error)
+  // Close the new student's login on the helper connection. The teacher stays logged in.
+  await helper.auth.signOut()
+  return null
+}
+
+// For teachers: the students they added, sorted by first name.
+export async function loadMyStudents() {
+  if (!isConfigured || !auth.session) return { students: [], error: NOT_SET_UP }
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('id, first_name, last_name, username')
+    .eq('teacher_id', auth.session.user.id)
+    .order('first_name')
+  if (error) return { students: [], error: 'Could not load your students. Please try again.' }
+  return { students: data, error: null }
 }
 
 // role is 'student', 'teacher' or 'parent'. Returns an error message, or null when it worked.

@@ -296,10 +296,32 @@
         fill="#ffd23f"
         :transform="`rotate(${angle})`"
       />
+      <!-- Smiley flowers (from Tommy's teacher page drawing) have a green face -->
       <circle
-        r="14"
-        fill="#e07a1f"
+        :r="flower.smile ? 17 : 14"
+        :fill="flower.smile ? '#7cc242' : '#e07a1f'"
       />
+      <template v-if="flower.smile">
+        <circle
+          cx="-6"
+          cy="-4"
+          r="2.6"
+          fill="#1a1a1a"
+        />
+        <circle
+          cx="6"
+          cy="-4"
+          r="2.6"
+          fill="#1a1a1a"
+        />
+        <path
+          d="M-8 3 Q0 12 8 3"
+          fill="none"
+          stroke="#1a1a1a"
+          stroke-width="2.6"
+          stroke-linecap="round"
+        />
+      </template>
     </g>
   </svg>
 </template>
@@ -337,7 +359,7 @@ defineProps({
       { x: 1460, y: 160, size: 0.9, speed: 22 }
     ]
   },
-  // Where the yellow flowers grow: [{ x, y, size }]. The first one is the big one up front.
+  // Where the yellow flowers grow: [{ x, y, size, smile }]. smile: true adds a happy face.
   flowers: {
     type: Array,
     default: () => [
