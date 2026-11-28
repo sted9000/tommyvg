@@ -5,10 +5,10 @@
   -->
   <svg
     class="scene"
-    viewBox="0 0 1600 900"
-    preserveAspectRatio="xMidYMax slice"
-    role="img"
-    aria-label="A red schoolhouse with an American flag on a green hill under a blue sky with white clouds, and a yellow flower in the grass"
+    :viewBox="viewBox"
+    :preserveAspectRatio="fit"
+    :role="interactive ? 'group' : 'img'"
+    :aria-label="interactive ? undefined : 'A red schoolhouse with an American flag on a green hill under a blue sky with white clouds, and a yellow flower in the grass'"
   >
     <!-- White clouds -->
     <g class="clouds">
@@ -53,6 +53,9 @@
       d="M0 640 C 250 560 500 600 760 650 S 1300 560 1600 610 V900 H0 Z"
       fill="#4caf50"
     />
+
+    <!-- Extra drawings from the page using this scene (for example the student home page) -->
+    <slot />
 
     <!-- Flagpole with the American flag -->
     <g
@@ -262,6 +265,9 @@
       fill="#e9dcb8"
     />
 
+    <!-- Extra drawings that stand in front of the grass -->
+    <slot name="front" />
+
     <!-- Yellow flowers: the first one is the big one up front -->
     <g
       v-for="(flower, i) in flowers"
@@ -304,26 +310,46 @@ defineProps({
   showSchool: {
     type: Boolean,
     default: true
+  },
+  // Which part of the 1600 x 900 drawing to show, and how to fit it on the screen
+  viewBox: {
+    type: String,
+    default: '0 0 1600 900'
+  },
+  fit: {
+    type: String,
+    default: 'xMidYMax slice'
+  },
+  // True when the page puts buttons inside the picture
+  interactive: {
+    type: Boolean,
+    default: false
+  },
+  // Where the white clouds float: [{ x, y, size, speed }]
+  clouds: {
+    type: Array,
+    default: () => [
+      { x: 90, y: 140, size: 0.8, speed: 26 },
+      { x: 190, y: 340, size: 0.7, speed: 32 },
+      { x: 560, y: 285, size: 0.55, speed: 28 },
+      { x: 900, y: 235, size: 0.5, speed: 34 },
+      { x: 1270, y: 280, size: 0.65, speed: 30 },
+      { x: 1460, y: 160, size: 0.9, speed: 22 }
+    ]
+  },
+  // Where the yellow flowers grow: [{ x, y, size }]. The first one is the big one up front.
+  flowers: {
+    type: Array,
+    default: () => [
+      { x: 590, y: 760, size: 1.0 },
+      { x: 1060, y: 800, size: 0.5 },
+      { x: 470, y: 830, size: 0.45 }
+    ]
   }
 })
 
 // One flag stripe is 1/13 of the flag's height
 const stripe = 65 / 13
-
-const clouds = [
-  { x: 90, y: 140, size: 0.8, speed: 26 },
-  { x: 190, y: 340, size: 0.7, speed: 32 },
-  { x: 560, y: 285, size: 0.55, speed: 28 },
-  { x: 900, y: 235, size: 0.5, speed: 34 },
-  { x: 1270, y: 280, size: 0.65, speed: 30 },
-  { x: 1460, y: 160, size: 0.9, speed: 22 }
-]
-
-const flowers = [
-  { x: 590, y: 760, size: 1.0 },
-  { x: 1060, y: 800, size: 0.5 },
-  { x: 470, y: 830, size: 0.45 }
-]
 </script>
 
 <style scoped>

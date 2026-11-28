@@ -11,6 +11,8 @@ import SignUpView from '../views/SignUpView.vue'
 import StudentSignUpView from '../views/StudentSignUpView.vue'
 import TeacherSignUpView from '../views/TeacherSignUpView.vue'
 import DashboardView from '../views/DashboardView.vue'
+import ProfileView from '../views/ProfileView.vue'
+import StudentPlaceholderView from '../views/StudentPlaceholderView.vue'
 // Define your routes
 const routes = [
   {
@@ -44,6 +46,31 @@ const routes = [
     name: 'DashboardView',
     component: DashboardView,
     meta: { requiresAuth: true }
+  },
+  // Pages opened from the student home page
+  {
+    path: '/profile',
+    name: 'ProfileView',
+    component: ProfileView,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/lessons',
+    name: 'LessonsView',
+    component: StudentPlaceholderView,
+    meta: { requiresAuth: true, title: 'Lessons', text: 'Your lessons will be here soon!' }
+  },
+  {
+    path: '/play',
+    name: 'PlayView',
+    component: StudentPlaceholderView,
+    meta: { requiresAuth: true, title: 'Free Time', text: 'Games and free time are coming soon!' }
+  },
+  {
+    path: '/gradebook',
+    name: 'GradebookView',
+    component: StudentPlaceholderView,
+    meta: { requiresAuth: true, title: 'Grade Book', text: 'Your grades will show up here soon!' }
   },
   {
     path: '/students',
