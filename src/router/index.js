@@ -7,6 +7,7 @@ import ParentsView from '../views/ParentsView.vue'
 import TeachersView from '../views/TeachersView.vue'
 import LoginView from '../views/LoginView.vue'
 import SignUpView from '../views/SignUpView.vue'
+import StudentSignUpView from '../views/StudentSignUpView.vue'
 // Define your routes
 const routes = [
   {
@@ -23,6 +24,11 @@ const routes = [
     path: '/signup',
     name: 'SignUpView',
     component: SignUpView
+  },
+  {
+    path: '/signup/student',
+    name: 'StudentSignUpView',
+    component: StudentSignUpView
   },
   {
     path: '/students',

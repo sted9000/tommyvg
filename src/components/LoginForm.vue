@@ -86,7 +86,7 @@
         Don't have an account?
         <RouterLink
           to="/signup"
-          class="signup-link"
+          class="text-link"
         >
           Sign Up
         </RouterLink>
@@ -145,46 +145,7 @@ const handleSubmit = () => {
 </script>
 
 <style scoped>
-.card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 380px;
-  box-sizing: border-box;
-  padding: 2rem 1.75rem 1.25rem;
-  border-radius: 24px;
-  background: #ffffff;
-  box-shadow: 0 8px 0 #1f5fa8, 0 18px 40px rgba(0, 0, 0, 0.2);
-}
-
-.card-title {
-  margin: 0 0 1.25rem;
-  text-align: center;
-  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
-  font-size: 2rem;
-  font-weight: 900;
-  color: #c0392b;
-}
-
-.field-label {
-  margin-bottom: 0.35rem;
-  font-weight: 700;
-  color: #1d3b8f;
-}
-
-.field {
-  margin-bottom: 1rem;
-  padding: 0.75rem 0.9rem;
-  font-size: 1.1rem;
-  border: 2px solid #cfd8e3;
-  border-radius: 12px;
-}
-
-.field:focus {
-  outline: none;
-  border-color: #3a9ff0;
-  box-shadow: 0 0 0 3px rgba(58, 159, 240, 0.25);
-}
+/* Box, field and button styles come from src/styles/forms.css */
 
 .remember {
   display: flex;
@@ -200,41 +161,6 @@ const handleSubmit = () => {
   width: 1.2rem;
   height: 1.2rem;
   accent-color: #c0392b;
-}
-
-.btn-primary {
-  padding: 0.85rem;
-  font-size: 1.3rem;
-  font-weight: 800;
-  border: none;
-  border-radius: 999px;
-  background: #c0392b;
-  color: #ffffff;
-  cursor: pointer;
-  transition: transform 0.15s;
-}
-
-.btn-primary:hover {
-  transform: scale(1.03);
-}
-
-.btn-primary:focus-visible,
-.btn-light:focus-visible,
-.btn-help:focus-visible,
-.signup-link:focus-visible {
-  outline: 3px solid #1d3b8f;
-  outline-offset: 3px;
-}
-
-.message {
-  margin: 0.75rem 0 0;
-  text-align: center;
-  color: #1d3b8f;
-  font-weight: 600;
-}
-
-.message:empty {
-  margin: 0;
 }
 
 .below {
@@ -265,6 +191,12 @@ const handleSubmit = () => {
   transform: scale(1.05);
 }
 
+.btn-light:focus-visible,
+.btn-help:focus-visible {
+  outline: 3px solid #1d3b8f;
+  outline-offset: 3px;
+}
+
 .qr-icon {
   width: 1.4rem;
   height: 1.4rem;
@@ -277,11 +209,6 @@ const handleSubmit = () => {
   background: rgba(255, 255, 255, 0.85);
   color: #1d3b8f;
   font-weight: 600;
-}
-
-.signup-link {
-  color: #c0392b;
-  font-weight: 800;
 }
 
 .btn-help {

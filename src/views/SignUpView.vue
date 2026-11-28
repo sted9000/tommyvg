@@ -9,17 +9,16 @@
         <button
           type="button"
           class="choice choice-teacher"
-          @click="choose('Teacher')"
+          @click="message = 'Teacher sign up is coming soon!'"
         >
           Teacher
         </button>
-        <button
-          type="button"
+        <RouterLink
+          to="/signup/student"
           class="choice choice-student"
-          @click="choose('Student')"
         >
           Student
-        </button>
+        </RouterLink>
       </div>
 
       <p
@@ -29,11 +28,11 @@
         {{ message }}
       </p>
 
-      <p class="login-line">
+      <p class="card-line">
         Already have an account?
         <RouterLink
           to="/login"
-          class="login-link"
+          class="text-link"
         >
           Login
         </RouterLink>
@@ -47,32 +46,18 @@ import { ref } from 'vue'
 import PageLayout from '@/components/PageLayout.vue'
 
 const message = ref('')
-
-// Placeholder: the next sign-up step does not exist yet
-const choose = (role) => {
-  message.value = `${role} sign up is coming soon!`
-}
 </script>
 
 <style scoped>
+/* Box and link styles come from src/styles/forms.css */
+
 .card {
-  width: 100%;
-  max-width: 380px;
-  box-sizing: border-box;
-  padding: 2rem 1.75rem 1.5rem;
-  border-radius: 24px;
-  background: #ffffff;
-  box-shadow: 0 8px 0 #1f5fa8, 0 18px 40px rgba(0, 0, 0, 0.2);
-  text-align: center;
+  padding-bottom: 1.5rem;
 }
 
 .card-title {
-  margin: 0 0 1.5rem;
-  font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Nunito', system-ui, sans-serif;
+  margin-bottom: 1.5rem;
   font-size: 1.9rem;
-  font-weight: 900;
-  line-height: 1.15;
-  color: #c0392b;
 }
 
 .choices {
@@ -83,8 +68,11 @@ const choose = (role) => {
 
 .choice {
   padding: 1rem;
+  font: inherit;
   font-size: 1.4rem;
   font-weight: 800;
+  text-align: center;
+  text-decoration: none;
   border: none;
   border-radius: 999px;
   color: #ffffff;
@@ -96,8 +84,7 @@ const choose = (role) => {
   transform: scale(1.03);
 }
 
-.choice:focus-visible,
-.login-link:focus-visible {
+.choice:focus-visible {
   outline: 3px solid #1d3b8f;
   outline-offset: 3px;
 }
@@ -111,23 +98,6 @@ const choose = (role) => {
 }
 
 .message {
-  margin: 1rem 0 0;
-  color: #1d3b8f;
-  font-weight: 600;
-}
-
-.message:empty {
-  margin: 0;
-}
-
-.login-line {
-  margin: 1.25rem 0 0;
-  color: #1d3b8f;
-  font-weight: 600;
-}
-
-.login-link {
-  color: #c0392b;
-  font-weight: 800;
+  margin-top: 1rem;
 }
 </style>
