@@ -1,10 +1,10 @@
 <template>
-   <RouterView />
+  <RouterView />
 </template>
 
-<script>
-
-export default {
-  name: 'App',
+<style>
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
-</script>
+</style>

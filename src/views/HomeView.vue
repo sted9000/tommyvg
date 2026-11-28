@@ -30,8 +30,7 @@ import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
-const handleClick = (route, userCategory) => {
-  console.log(userCategory)
+const handleClick = (route) => {
   router.push(route)
 }
 </script>

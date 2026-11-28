@@ -28,6 +28,11 @@ const routes = [
     path: '/parents',
     name: 'ParentsView',
     component: ParentsView
+  },
+  {
+    // Any unknown URL goes back to the home page
+    path: '/:pathMatch(.*)*',
+    redirect: '/'
   }
 ]
 
