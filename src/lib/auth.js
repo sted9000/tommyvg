@@ -8,6 +8,14 @@ const EMAIL_DOMAIN = 'users.schooltime.app'
 const usernameToEmail = (username) => `${username.toLowerCase()}@${EMAIL_DOMAIN}`
 
 export const USERNAME_RULE = /^[a-z0-9_]{3,20}$/
+
+// Must match the list in the database (supabase/migrations)
+export const GRADES = [
+  'Kindergarten',
+  '1st Grade', '2nd Grade', '3rd Grade', '4th Grade', '5th Grade', '6th Grade',
+  '7th Grade', '8th Grade', '9th Grade', '10th Grade', '11th Grade', '12th Grade',
+  'College'
+]
 export const MIN_PASSWORD_LENGTH = 6
 
 // Shared login state for the whole app
@@ -55,8 +63,8 @@ export function initAuth() {
   return readyPromise
 }
 
-// Returns an error message to show, or null when it worked.
-export async function signUpStudent({ firstName, lastName, grade, username, password }) {
+// role is 'student' or 'teacher'. Returns an error message to show, or null when it worked.
+export async function signUp({ role, firstName, lastName, grade, username, password }) {
   if (!isConfigured) return NOT_SET_UP
   setRememberMe(false)
   const { data, error } = await supabase.auth.signUp({
@@ -64,7 +72,7 @@ export async function signUpStudent({ firstName, lastName, grade, username, pass
     password,
     options: {
       data: {
-        role: 'student',
+        role,
         username: username.toLowerCase(),
         first_name: firstName,
         last_name: lastName,

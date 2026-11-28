@@ -6,13 +6,12 @@
       </h1>
 
       <div class="choices">
-        <button
-          type="button"
+        <RouterLink
+          to="/signup/teacher"
           class="choice choice-teacher"
-          @click="message = 'Teacher sign up is coming soon!'"
         >
           Teacher
-        </button>
+        </RouterLink>
         <RouterLink
           to="/signup/student"
           class="choice choice-student"
@@ -20,13 +19,6 @@
           Student
         </RouterLink>
       </div>
-
-      <p
-        class="message"
-        aria-live="polite"
-      >
-        {{ message }}
-      </p>
 
       <p class="card-line">
         Already have an account?
@@ -42,10 +34,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import PageLayout from '@/components/PageLayout.vue'
-
-const message = ref('')
 </script>
 
 <style scoped>
@@ -95,9 +84,5 @@ const message = ref('')
 
 .choice-student {
   background: #c0392b;
-}
-
-.message {
-  margin-top: 1rem;
 }
 </style>

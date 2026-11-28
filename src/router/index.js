@@ -9,6 +9,7 @@ import TeachersView from '../views/TeachersView.vue'
 import LoginView from '../views/LoginView.vue'
 import SignUpView from '../views/SignUpView.vue'
 import StudentSignUpView from '../views/StudentSignUpView.vue'
+import TeacherSignUpView from '../views/TeacherSignUpView.vue'
 import DashboardView from '../views/DashboardView.vue'
 // Define your routes
 const routes = [
@@ -31,6 +32,11 @@ const routes = [
     path: '/signup/student',
     name: 'StudentSignUpView',
     component: StudentSignUpView
+  },
+  {
+    path: '/signup/teacher',
+    name: 'TeacherSignUpView',
+    component: TeacherSignUpView
   },
   {
     // The page you see after logging in. Only for logged-in users.
