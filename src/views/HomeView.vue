@@ -83,9 +83,10 @@ import { auth } from '@/lib/auth'
   outline-offset: 3px;
 }
 
+/* Black words and outline, so Login is easy to see against the sky (Tommy's request) */
 .btn-login {
-  color: #ffffff;
-  border: 2px solid #ffffff;
+  color: #1a1a1a;
+  border: 2px solid #1a1a1a;
   background: rgba(255, 255, 255, 0.15);
 }
 
